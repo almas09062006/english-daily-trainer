@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Daily Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">ED</div>
+        <div>
+          <h1>English Daily Trainer</h1>
+          <p>Beginner practice</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Разделы">
+        <button class="nav-btn active" data-view="home">Главная</button>
+        <button class="nav-btn" data-view="profile">Профиль</button>
+        <button class="nav-btn" data-view="lesson">Урок</button>
+        <button class="nav-btn" data-view="practice">Практика</button>
+        <button class="nav-btn" data-view="results">Результаты</button>
+        <button class="nav-btn" data-view="weekly">Недельный тест</button>
+        <button class="nav-btn" data-view="history">История</button>
+        <button class="nav-btn" data-view="export">Экспорт</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel"></p>
+          <h2 id="viewTitle">Главная</h2>
+        </div>
+        <div class="daily-score">
+          <span>Сегодня</span>
+          <strong id="dailyScore">0 / 0</strong>
+        </div>
+      </section>
+
+      <section class="view active" id="home">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Локально, без API и серверов</p>
+            <h3>5 новых слов, грамматика и практика каждый день.</h3>
+            <p>Приложение хранит профиль, результаты и историю только в браузере на этом устройстве.</p>
+            <button class="primary" data-open="lesson">Начать урок</button>
+          </div>
+          <div class="hero-card">
+            <span class="stat-label">Серия</span>
+            <strong id="streakValue">0 дней</strong>
+            <span class="stat-label">Общий прогресс</span>
+            <strong id="totalProgress">0%</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <h3>Сегодняшние слова</h3>
+            <div class="word-list" id="homeWords"></div>
+          </article>
+          <article class="panel">
+            <h3>Рекомендация</h3>
+            <p id="recommendation">Пройдите урок и практику, чтобы получить персональную рекомендацию.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="profile">
+        <form class="panel form" id="profileForm">
+          <h3>Профиль ученика</h3>
+          <label>
+            ФИО
+            <input id="studentName" type="text" placeholder="Например: Анна Иванова" autocomplete="name">
+          </label>
+          <label>
+            Цель на неделю
+            <input id="studentGoal" type="text" placeholder="Например: учить 5 слов каждый день">
+          </label>
+          <button class="primary" type="submit">Сохранить профиль</button>
+          <p class="form-note" id="profileStatus"></p>
+        </form>
+      </section>
+
+      <section class="view" id="lesson">
+        <div class="lesson-layout">
+          <article class="panel">
+            <h3>5 новых слов</h3>
+            <div class="word-list large" id="lessonWords"></div>
+          </article>
+          <article class="panel">
+            <h3>Грамматика дня</h3>
+            <div id="grammarBox"></div>
+            <button class="secondary" id="markLessonDone">Отметить урок пройденным</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="practice">
+        <div class="panel">
+          <div class="section-head">
+            <h3>Практические задания</h3>
+            <button class="secondary" id="checkPractice">Проверить</button>
+          </div>
+          <form id="practiceForm" class="practice-list"></form>
+        </div>
+      </section>
+
+      <section class="view" id="results">
+        <div class="dashboard-grid">
+          <article class="panel metric">
+            <span>Последний результат</span>
+            <strong id="lastResult">0%</strong>
+          </article>
+          <article class="panel metric">
+            <span>Пройдено дней</span>
+            <strong id="daysDone">0</strong>
+          </article>
+          <article class="panel metric">
+            <span>Средний балл</span>
+            <strong id="averageScore">0%</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="weekly">
+        <div class="panel">
+          <div class="section-head">
+            <h3>Итог недели</h3>
+            <button class="secondary" id="checkWeekly">Проверить тест</button>
+          </div>
+          <form id="weeklyForm" class="practice-list"></form>
+          <p class="result-text" id="weeklyResult"></p>
+        </div>
+      </section>
+
+      <section class="view" id="history">
+        <div class="panel">
+          <h3>История занятий</h3>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="export">
+        <div class="panel form">
+          <h3>Экспорт и очистка</h3>
+          <p>Скачайте TXT-отчет по профилю, прогрессу и истории занятий.</p>
+          <div class="actions">
+            <button class="primary" id="downloadReport" type="button">Скачать TXT</button>
+            <button class="danger" id="clearProgress" type="button">Очистить прогресс</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="lessons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
